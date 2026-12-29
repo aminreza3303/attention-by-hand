@@ -33,6 +33,8 @@ node --test tests/model.test.js
 
 The Python function accepts equal-length sequences of query, key and value vectors. It scales by the square root of the key width and subtracts each row’s maximum before exponentiation. The browser recomputes the numbers on every change. Run `python3 attention.py --export` after editing the example vectors to regenerate the reference data for the Node.js 20+ tests.
 
+The tests check all 56 temperature settings for normalization and zero weight on future words. At temperature 1 they also compare every browser weight and output against Python in both modes.
+
 These vectors were chosen by hand to isolate the calculation. The weights illustrate information flow within one head. They cannot explain what a trained model understands about parcels.
 
-[Graph by Hand](https://aminreza3303.github.io/graph-by-hand/) · [Grad by Hand](https://aminreza3303.github.io/grad-by-hand/) · [MIT license](LICENSE)
+[Graph by Hand](https://aminreza3303.github.io/graph-by-hand/) · [Grad by Hand](https://aminreza3303.github.io/grad-by-hand/) · [Test runs](https://github.com/aminreza3303/attention-by-hand/actions/workflows/ci.yml) · [MIT license](LICENSE)
