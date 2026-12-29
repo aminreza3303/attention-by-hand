@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention by Hand · A causal masking experiment</title>
+<meta name="description" content="Trace a single self-attention head across five words. Toggle causal masking and inspect every weight and output vector.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<main>
+<header><span><img src="mark.svg" width="24" height="24" alt=""> BY HAND &nbsp; / &nbsp; 03</span><a href="https://github.com/aminreza3303/attention-by-hand">Source on GitHub ↗</a></header>
+<h1>Attention by Hand</h1>
+<p class="intro">Can “reached” see “locker”? Turn off the causal mask and follow the weights.</p>
+<section class="toolbar" aria-label="Experiment settings">
+<label class="switch"><input type="checkbox" checked id="mask"><span></span>Causal mask</label>
+<label class="temp">Temperature <input type="range" min="0.25" max="3" step="0.05" value="1" id="temp"><output for="temp" id="degrees"></output></label>
+<button id="reset">↺ &nbsp;Reset</button>
+</section>
+<div class="panels">
+<section class="card">
+<h2>Attention weights</h2>
+<p>Select a query word on the left. Each row sums to 1.</p>
+<div id="grid" role="group" aria-label="Attention matrix, query by key"></div>
+<div class="legend"><span>0%</span><i></i><span>100%</span><b></b>Masked</div>
+</section>
+<section class="card detail">
+<h2 id="heading"></h2>
+<p id="lead" aria-live="polite"></p>
+<div id="bars"></div>
+<div class="sum"><span>Output vector</span><strong id="vector"></strong></div>
+</section>
+</div>
+<details><summary>Trace the arithmetic</summary>
+<p>Each score is a query–key dot product divided by √2 and the temperature. Masked keys drop out before softmax. Multiply each remaining value by its weight, then sum the vectors.</p>
+<div class="scroller"><table><thead><tr><th>Key</th><th>K</th><th>Q · K</th><th>Score</th><th>Weight</th><th>V</th><th>Weight × V</th></tr></thead><tbody id="trace"></tbody></table></div>
+</details>
+<footer>One head, five words, hand-picked vectors. No training or network calls. <a href="https://aminreza3303.github.io/grad-by-hand/">Explore gradients ↗</a></footer>
+</main>
+<script src="example.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
