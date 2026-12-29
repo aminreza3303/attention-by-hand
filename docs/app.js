@@ -3,7 +3,7 @@ const { tokens, q, k, v } = window.EXAMPLE;
 const grid = el('grid');
 const vector = (xs, digits = 0) => '[' + xs.map(x => x.toFixed(digits)).join(', ') + ']';
 const percent = x => x > 0 && x < 0.0005 ? '<0.1%' : (100 * x).toFixed(1) + '%';
-let selected = 2;
+let selected;
 
 function add(parent, tag, text, cls = '') {
   const node = document.createElement(tag);
@@ -27,6 +27,7 @@ const rows = tokens.map((token, i) => {
 });
 
 function render() {
+  clearFeedback();
   const causal = el('mask').checked;
   const temp = Number(el('temp').value);
   el('degrees').textContent = temp.toFixed(2);
@@ -65,11 +66,51 @@ function render() {
   document.querySelector('summary').textContent = 'Trace the arithmetic   ·   Q = ' + vector(q[selected]);
 }
 
+function applySettings(hash) {
+  const settings = readExperiment(hash, tokens.length);
+  selected = settings.selected;
+  el('mask').checked = settings.causal;
+  el('temp').value = settings.temperature;
+  el('arithmetic').open = settings.trace;
+  render();
+}
+
+function currentLink() {
+  return experimentLink({
+    selected,
+    causal: el('mask').checked,
+    temperature: Number(el('temp').value),
+    trace: el('arithmetic').open,
+  });
+}
+
+function clearFeedback() {
+  el('copy-status').textContent = '';
+  el('share-link').hidden = true;
+}
+
+el('copy').onclick = async () => {
+  clearFeedback();
+  const link = currentLink();
+  try {
+    await navigator.clipboard.writeText(link);
+    if (link === currentLink()) el('copy-status').textContent = 'Experiment link copied.';
+  } catch {
+    if (link !== currentLink()) return;
+    const field = el('share-link');
+    field.value = link;
+    field.hidden = false;
+    field.focus();
+    field.select();
+    el('copy-status').textContent = 'Copy the selected link to share this experiment.';
+  }
+};
+
+el('arithmetic').ontoggle = clearFeedback;
 el('mask').onchange = el('temp').oninput = render;
 el('reset').onclick = () => {
-  selected = 2;
-  el('mask').checked = true;
-  el('temp').value = 1;
-  render();
+  applySettings('');
+  if (window.location.hash) window.location.hash = '';
 };
-render();
+window.addEventListener('hashchange', () => applySettings(window.location.hash));
+applySettings(window.location.hash);

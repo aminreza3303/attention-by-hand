@@ -19,6 +19,8 @@ The query [3, 0] has a dot product of 3 with the key for “parcel” and 6 with
 
 Choose “locker” and toggle the mask again. The last row stays the same because there are no later words. Lower the temperature to sharpen the distribution, or expand **Trace the arithmetic** to inspect how the weighted values add up.
 
+Use **Copy link** to share the selected word, mask, temperature and trace. [Try “reached” at 0.5 with future keys visible](https://aminreza3303.github.io/attention-by-hand/#q=3&mask=0&t=0.5&trace=1).
+
 ## Reproduce locally
 
 Open `docs/index.html` offline, or use Python 3.10+ to print the weights and outputs. No packages or model downloads are needed.

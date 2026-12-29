@@ -25,3 +25,39 @@ test('all slider settings keep the causal distribution normalized', () => {
     });
   }
 });
+
+const { readExperiment, experimentLink } = require('../docs/share.js');
+const read = hash => readExperiment(hash, data.tokens.length);
+
+test('the default experiment has a short public URL with no private context', () => {
+  const defaults = { selected: 2, causal: true, temperature: 1, trace: false };
+  assert.deepEqual(read(''), defaults);
+  assert.equal(experimentLink(read('#utm_source=private&mask=1&q=3&t=1&trace=0')),
+    'https://aminreza3303.github.io/attention-by-hand/');
+  assert.equal(experimentLink(read('#trace=1&t=0.5&mask=0&q=3&other=private')),
+    'https://aminreza3303.github.io/attention-by-hand/#q=3&mask=0&t=0.5&trace=1');
+});
+
+test('share links round-trip all word positions, slider settings, masks and traces', () => {
+  data.tokens.forEach((_, selected) => {
+    for (let tick = 5; tick <= 60; tick++) {
+      for (const causal of [false, true]) {
+        for (const trace of [false, true]) {
+          const state = { selected, causal, temperature: tick / 20, trace };
+          assert.deepEqual(read(new URL(experimentLink(state)).hash), state);
+        }
+      }
+    }
+  });
+});
+
+test('invalid or ambiguous parameters fall back independently', () => {
+  for (const q of ['0', '6', '1.1', 'Infinity', '-1', '', '1&q=2']) {
+    assert.deepEqual(read('#q=' + q + '&mask=0'), { ...read(''), causal: false });
+  }
+  for (const t of ['0.24', '3.05', '0.27', 'nan', '5e-1', '0x2', '', '0.5&t=2']) {
+    assert.deepEqual(read('#t=' + t + '&trace=1'), { ...read(''), trace: true });
+  }
+  assert.deepEqual(read('#mask=0&mask=1&trace=1&trace=0'), read(''));
+  assert.deepEqual(read('#mask=off&trace=yes'), read(''));
+});

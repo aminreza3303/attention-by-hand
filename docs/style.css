@@ -14,7 +14,11 @@ p{margin:5px 0;color:var(--gray);font-size:14px}
 button,summary,label,input{cursor:pointer}
 button{color:inherit;font:inherit;background:transparent;border:none;border-radius:6px;padding:8px}
 button:hover{background:#e2ebe5}
-#reset{margin-left:auto;border:1px solid var(--line);padding:7px 15px}
+.actions{display:flex;gap:8px;margin-left:auto}
+.actions button{border:1px solid var(--line);padding:7px 12px;white-space:nowrap}
+#copy{color:var(--green)}
+#copy-status:not(:empty){font-size:14px;color:var(--green);margin:-7px 0 12px}
+#share-link{width:100%;margin-bottom:16px;border:1px solid var(--line);border-radius:6px;padding:10px;font:14px var(--mono);cursor:text}
 .switch,.temp{gap:10px}
 .switch{position:relative}
 .switch input{position:absolute;opacity:0}
@@ -55,5 +59,6 @@ details p{max-width:760px;margin:16px 0}
 table{width:100%;border-collapse:collapse;font:14px var(--mono);text-align:left;white-space:nowrap}
 td,th{padding:10px;border-bottom:1px solid var(--line)}
 footer{color:var(--gray);font-size:13px;margin:20px 0 32px;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){main{max-width:650px}.panels{grid-template-columns:1fr}.toolbar{gap:16px}input[type=range]{width:118px}}
-@media(max-width:580px){header{font-size:12px;padding:16px 0}header span{font-size:11px;gap:6px}.toolbar{flex-wrap:wrap}.temp{order:3;width:100%}input[type=range]{width:auto;flex:1;min-width:0}.card,details{padding:16px 12px}#grid{font-size:clamp(10px,2.9vw,14px);gap:4px}.cell{font:clamp(10px,3vw,14px)/38px var(--mono)}#grid button{padding:2px}.axis{font-size:9px}strong{font-size:13px}.sum{padding:10px}.intro{max-width:390px}}
+@media(max-width:900px){main{max-width:650px}.panels{grid-template-columns:1fr}.toolbar{gap:16px;flex-wrap:wrap}input[type=range]{width:118px}}
+@media(max-width:580px){header{font-size:12px;padding:16px 0}header span{font-size:11px;gap:6px}.actions{gap:4px}.actions button{padding:7px;font-size:14px}.card,details{padding:16px 12px}#grid{font-size:clamp(10px,2.9vw,14px);gap:4px}.cell{font:clamp(10px,3vw,14px)/38px var(--mono)}#grid button{padding:2px}.axis{font-size:9px}strong{font-size:13px}.sum{padding:10px}.intro{max-width:390px}}
+@media(max-width:720px){.temp{order:3;width:100%}input[type=range]{width:auto;flex:1;min-width:0}}

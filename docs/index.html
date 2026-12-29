@@ -16,8 +16,13 @@
 <section class="toolbar" aria-label="Experiment settings">
 <label class="switch"><input type="checkbox" checked id="mask"><span></span>Causal mask</label>
 <label class="temp">Temperature <input type="range" min="0.25" max="3" step="0.05" value="1" id="temp"><output for="temp" id="degrees"></output></label>
+<div class="actions">
 <button id="reset">↺ &nbsp;Reset</button>
+<button id="copy">Copy link</button>
+</div>
 </section>
+<div id="copy-status" role="status" aria-live="polite"></div>
+<input id="share-link" type="text" aria-label="Experiment link" readonly hidden>
 <div class="panels">
 <section class="card">
 <h2>Attention weights</h2>
@@ -32,11 +37,11 @@
 <div class="sum"><span>Output vector</span><strong id="vector"></strong></div>
 </section>
 </div>
-<details><summary>Trace the arithmetic</summary>
+<details id="arithmetic"><summary>Trace the arithmetic</summary>
 <p>Each score is a query–key dot product divided by √2 and the temperature. Masked keys drop out before softmax. Multiply each remaining value by its weight, then sum the vectors.</p>
 <div class="scroller"><table><thead><tr><th>Key</th><th>K</th><th>Q · K</th><th>Score</th><th>Weight</th><th>V</th><th>Weight × V</th></tr></thead><tbody id="trace"></tbody></table></div>
 </details>
 <footer>One head, five words, hand-picked vectors. No training or network calls. <a href="https://aminreza3303.github.io/grad-by-hand/">Explore gradients ↗</a></footer>
 </main>
-<script src="example.js"></script><script src="model.js"></script><script src="app.js"></script>
+<script src="example.js"></script><script src="model.js"></script><script src="share.js"></script><script src="app.js"></script>
 </body></html>
