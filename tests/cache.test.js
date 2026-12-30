@@ -30,6 +30,13 @@ test('both cumulative dot counts exclude masked positions', () => {
   assert.deepEqual(steps.map(s => s.fullDots), [1, 4, 10, 20, 35]);
 });
 
+test('storage counts each key and value once, even when their widths differ', () => {
+  const counts = data => decodeSteps(data).map(s => s.cacheScalars);
+  assert.deepEqual(counts(example), [4, 8, 12, 16, 20]);
+  const wider = { ...example, v: example.v.map(value => [...value, 1]) };
+  assert.deepEqual(counts(wider), [5, 10, 15, 20, 25]);
+});
+
 test('decoding keeps the input intact and each call owns its results', () => {
   const data = structuredClone(example);
   const first = decodeSteps(data);

@@ -33,7 +33,9 @@ Use **Copy link** to share the selected word, mask, temperature and trace. [Try 
 | the | 4 | 10 | 20 |
 | locker | 5 | 15 | 35 |
 
-The last prefix has 15 visible pairs. Recomputing every causal row at every step visits 1 + 3 + 6 + 10 + 15 pairs. [Incremental decoding](docs/cache.js) visits 1 + 2 + 3 + 4 + 5. Both give the same output at each step. The tradeoff is storing the keys and values as the sequence grows.
+The last prefix has 15 visible pairs. Recomputing every causal row at every step visits 1 + 3 + 6 + 10 + 15 pairs. [Incremental decoding](docs/cache.js) visits 1 + 2 + 3 + 4 + 5. Both give the same output at each step.
+
+What does that reuse cost? Each token adds two key components and two value components. Packed at 16 bits per number (FP16), that’s 8 bytes per token. At “locker” the cache would hold **40 bytes** for this head. The demo estimates storage separately and keeps the arithmetic at full JavaScript precision.
 
 The counts model a single head with precomputed vectors and exclude masked pairs. The page builds both views for comparison. Kernel timings, memory traffic and projection costs are outside this example.
 

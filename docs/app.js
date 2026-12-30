@@ -49,6 +49,7 @@ function renderCache(temp, causal, output) {
   const saved = step.fullDots - step.cachedDots;
   el('savings').textContent = saved === 0 ? 'The first token has nothing to reuse.'
     : saved + (saved === 1 ? ' pair skipped' : ' pairs skipped') + ' across ' + step.size + ' steps.';
+  el('kv-storage').textContent = step.cacheScalars + ' numbers × 2 bytes = ' + (step.cacheScalars * 2) + ' bytes';
   el('cached-query').textContent = 'Current token · ' + tokens[selected];
   el('cached-vector').textContent = vector(step.output, 4);
   const gap = Math.max(...output.map((x, i) => Math.abs(x - step.output[i])));

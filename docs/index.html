@@ -61,9 +61,10 @@
     <p id="match" role="status"></p>
   </div>
 </div>
-<p class="scope">This replay uses causal attention even when the matrix above is unmasked. Counts exclude masked pairs and describe the algorithm, not elapsed time.</p>
+<div class="sum"><span>KV storage at 16 bits per number (FP16)</span><strong id="kv-storage"></strong></div>
+<p class="scope">The replay always uses causal attention. Pair counts exclude masked positions and do not measure speed. The storage estimate covers only keys and values. The demo keeps full JavaScript precision.</p>
 </section>
 <footer>One head, five words, hand-picked vectors. No training or network calls. <a href="https://aminreza3303.github.io/grad-by-hand/">Explore gradients ↗</a></footer>
 </main>
-<script src="example.js"></script><script src="model.js"></script><script src="share.js"></script><script src="cache.js"></script><script src="app.js?v=2"></script>
+<script src="example.js"></script><script src="model.js"></script><script src="share.js"></script><script src="cache.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>
