@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attention by Hand · A causal masking experiment</title>
 <meta name="description" content="Trace a single self-attention head across five words. Toggle causal masking and inspect every weight and output vector.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="mark.svg">
 </head>
 <body>
@@ -41,7 +41,29 @@
 <p>Each score is a query–key dot product divided by √2 and the temperature. Masked keys drop out before softmax. Multiply each remaining value by its weight, then sum the vectors.</p>
 <div class="scroller"><table><thead><tr><th>Key</th><th>K</th><th>Q · K</th><th>Score</th><th>Weight</th><th>V</th><th>Weight × V</th></tr></thead><tbody id="trace"></tbody></table></div>
 </details>
+<section class="card" id="cache" aria-labelledby="cache-heading">
+<div class="cache-head">
+  <h2 id="cache-heading">What does a KV cache save?</h2>
+  <div class="actions"><button id="restart">First token</button><button id="append">Next token →</button></div>
+</div>
+<p>Select a token to grow the prefix. Each step adds one key and one value. Only the newest query needs a fresh output.</p>
+<div id="prefix" role="group" aria-label="Last token in the causal prefix"></div>
+<div class="cache-grid">
+  <div>
+    <h3>Cumulative query–key pairs</h3>
+    <div class="cost"><span>Recompute</span><div><i id="full-bar"></i></div><output id="full"></output></div>
+    <div class="cost"><span>Reuse KV</span><div><i id="kv-bar"></i></div><output id="kv"></output></div>
+    <p id="savings"></p>
+  </div>
+  <div>
+    <h3 id="cached-query"></h3>
+    <div class="sum"><span>Prefix output</span><strong id="cached-vector"></strong></div>
+    <p id="match" role="status"></p>
+  </div>
+</div>
+<p class="scope">This replay uses causal attention even when the matrix above is unmasked. Counts exclude masked pairs and describe the algorithm, not elapsed time.</p>
+</section>
 <footer>One head, five words, hand-picked vectors. No training or network calls. <a href="https://aminreza3303.github.io/grad-by-hand/">Explore gradients ↗</a></footer>
 </main>
-<script src="example.js"></script><script src="model.js"></script><script src="share.js"></script><script src="app.js"></script>
+<script src="example.js"></script><script src="model.js"></script><script src="share.js"></script><script src="cache.js"></script><script src="app.js?v=2"></script>
 </body></html>

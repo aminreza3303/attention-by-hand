@@ -21,6 +21,24 @@ Choose “locker” and toggle the mask again. The last row stays the same becau
 
 Use **Copy link** to share the selected word, mask, temperature and trace. [Try “reached” at 0.5 with future keys visible](https://aminreza3303.github.io/attention-by-hand/#q=3&mask=0&t=0.5&trace=1).
 
+## Decode one token at a time
+
+[Start at the first word](https://aminreza3303.github.io/attention-by-hand/#q=1&mask=1&t=1&trace=0) and press **Next token** four times. Each step appends one key and one value to the cache. Because later words cannot change earlier causal rows, only the new query needs to attend to the growing prefix.
+
+| Prefix ends at | New pairs with cache | Total with cache | Total recomputing each prefix |
+| --- | ---: | ---: | ---: |
+| The | 1 | 1 | 1 |
+| parcel | 2 | 3 | 4 |
+| reached | 3 | 6 | 10 |
+| the | 4 | 10 | 20 |
+| locker | 5 | 15 | 35 |
+
+The last prefix has 15 visible pairs. Recomputing every causal row at every step visits 1 + 3 + 6 + 10 + 15 pairs. [Incremental decoding](docs/cache.js) visits 1 + 2 + 3 + 4 + 5. Both give the same output at each step. The tradeoff is storing the keys and values as the sequence grows.
+
+The counts model a single head with precomputed vectors and exclude masked pairs. The page builds both views for comparison. Kernel timings, memory traffic and projection costs are outside this example.
+
+[Turn the mask off at “reached”](https://aminreza3303.github.io/attention-by-hand/#q=3&mask=0&t=1&trace=0). The full row now uses future keys. The cache replay still has only three words, so its output stays the same.
+
 ## Reproduce locally
 
 Open `docs/index.html` offline, or use Python 3.10+ to print the weights and outputs. No packages or model downloads are needed.
@@ -30,12 +48,12 @@ python3 attention.py
 python3 attention.py --open
 python3 attention.py --temperature 0.5
 python3 -m unittest discover -s tests
-node --test tests/model.test.js
+node --test tests/*.test.js
 ```
 
 The Python function accepts equal-length sequences of query, key and value vectors. It scales by the square root of the key width and subtracts each row’s maximum before exponentiation. The browser recomputes the numbers on every change. Run `python3 attention.py --export` after editing the example vectors to regenerate the reference data for the Node.js 20+ tests.
 
-The tests check all 56 temperature settings for normalization and zero weight on future words. At temperature 1 they also compare every browser weight and output against Python in both modes.
+The tests compare each cached output with full causal attention at all 280 token and temperature combinations. They also check all 56 temperature settings for normalization and zero weight on future words. At temperature 1 they also compare every browser weight and output against Python in both modes.
 
 These vectors were chosen by hand to isolate the calculation. The weights illustrate information flow within one head. They cannot explain what a trained model understands about parcels.
 

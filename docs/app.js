@@ -26,6 +26,41 @@ const rows = tokens.map((token, i) => {
   return { button, cells, fill, amount };
 });
 
+const prefixButtons = tokens.map((token, i) => {
+  const button = add(el('prefix'), 'button', token);
+  button.setAttribute('aria-label', 'Through token ' + (i + 1) + ', ' + token);
+  const state = add(button, 'span', '');
+  button.onclick = () => { selected = i; render(); };
+  return { button, state };
+});
+
+function renderCache(temp, causal, output) {
+  const step = decodeSteps(window.EXAMPLE, temp)[selected];
+  prefixButtons.forEach(({button, state}, j) => {
+    button.setAttribute('aria-pressed', j === selected);
+    button.className = j < selected ? 'stored' : '';
+    state.textContent = j < selected ? 'reuse' : j === selected ? 'add' : 'later';
+  });
+  el('restart').disabled = selected === 0;
+  el('append').disabled = selected === tokens.length - 1;
+  el('full').textContent = step.fullDots;
+  el('kv').textContent = step.cachedDots;
+  el('kv-bar').style.width = 100 * step.cachedDots / step.fullDots + '%';
+  const saved = step.fullDots - step.cachedDots;
+  el('savings').textContent = saved === 0 ? 'The first token has nothing to reuse.'
+    : saved + (saved === 1 ? ' pair skipped' : ' pairs skipped') + ' across ' + step.size + ' steps.';
+  el('cached-query').textContent = 'Current token · ' + tokens[selected];
+  el('cached-vector').textContent = vector(step.output, 4);
+  const gap = Math.max(...output.map((x, i) => Math.abs(x - step.output[i])));
+  el('match').textContent = causal
+    ? gap < 1e-12 ? 'Matches the full causal row above.' : 'The causal outputs disagree.'
+    : selected === tokens.length - 1 ? 'All tokens are present. The last row matches in both modes.'
+    : 'The unmasked row can see later words. Largest output difference is ' + gap.toPrecision(3) + '.';
+}
+
+el('restart').onclick = () => { selected = 0; render(); };
+el('append').onclick = () => { selected = Math.min(selected + 1, tokens.length - 1); render(); };
+
 function render() {
   clearFeedback();
   const causal = el('mask').checked;
@@ -62,6 +97,7 @@ function render() {
       .forEach(value => add(tr, 'td', value));
   });
   el('vector').textContent = vector(output, 4);
+  renderCache(temp, causal, output);
   el('trace').closest('table').setAttribute('aria-label', 'Query ' + vector(q[selected]));
   document.querySelector('summary').textContent = 'Trace the arithmetic   ·   Q = ' + vector(q[selected]);
 }

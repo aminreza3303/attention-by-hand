@@ -62,3 +62,29 @@ footer{color:var(--gray);font-size:13px;margin:20px 0 32px;gap:12px;flex-wrap:wr
 @media(max-width:900px){main{max-width:650px}.panels{grid-template-columns:1fr}.toolbar{gap:16px;flex-wrap:wrap}input[type=range]{width:118px}}
 @media(max-width:580px){header{font-size:12px;padding:16px 0}header span{font-size:11px;gap:6px}.actions{gap:4px}.actions button{padding:7px;font-size:14px}.card,details{padding:16px 12px}#grid{font-size:clamp(10px,2.9vw,14px);gap:4px}.cell{font:clamp(10px,3vw,14px)/38px var(--mono)}#grid button{padding:2px}.axis{font-size:9px}strong{font-size:13px}.sum{padding:10px}.intro{max-width:390px}}
 @media(max-width:720px){.temp{order:3;width:100%}input[type=range]{width:auto;flex:1;min-width:0}}
+#cache{margin-top:16px}
+.cache-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cache-head button{font-size:14px}
+#append{background:var(--ink);color:white}
+button:disabled{opacity:.5;cursor:default}
+#prefix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}
+#prefix button{background:#f4f6f4;border:1px dashed #b5c2be;font-weight:600}
+#prefix .stored{background:#e5f2eb;color:var(--green);border:1px solid #c5dbd2}
+#prefix [aria-pressed=true]{background:var(--green);color:white;border:1px solid var(--green)}
+#prefix button:hover{border-color:var(--ink)}
+#prefix span{display:block;font:12px/1.6 var(--mono);font-weight:400}
+.cache-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+.cache-grid h3{margin:0 0 10px;font-size:16px}
+.cost{display:grid;grid-template-columns:94px 1fr 24px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.cost div,.cost i{display:block;background:#edf2ee;height:13px;border-radius:3px}
+#full-bar{background:var(--gray)}
+#kv-bar{background:var(--green)}
+.cost output{text-align:right}
+#cache .scope{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;font-size:13px}
+@media(max-width:720px){
+  .cache-grid{grid-template-columns:1fr;gap:16px}
+  .cache-head .actions{margin:0}
+  #prefix{gap:4px}
+  #prefix button{padding:9px 0;font-size:clamp(11px,3vw,15px)}
+  #prefix span{font-size:11px}
+}

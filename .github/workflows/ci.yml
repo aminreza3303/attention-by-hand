@@ -30,4 +30,4 @@ jobs:
       - name: Compare browser results with fresh Python output
         run: |
           python attention.py --export
-          node --test tests/model.test.js
+          node --test tests/*.test.js
